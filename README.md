@@ -12,6 +12,8 @@ The final name, identifier and license are not decided yet (see [Licensing](#lic
 
 ## What works today
 
+Deployment to Cloudflare: [docs/deployment/cloudflare.md](docs/deployment/cloudflare.md).
+
 Verified against the local Wrangler emulation (see [ROADMAP.md](ROADMAP.md) for gaps):
 
 - **Accounts and sessions:** one-time bootstrap of the first superuser, login/logout, superuser-only

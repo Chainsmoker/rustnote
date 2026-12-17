@@ -310,6 +310,33 @@ pub(crate) async fn handle_bootstrap(
     }
 }
 
+/// Header that carries the bootstrap secret.
+const BOOTSTRAP_TOKEN_HEADER: &str = "X-Bootstrap-Token";
+
+/// Whether `provided` satisfies the configured bootstrap secret. An unset or empty secret
+/// means the first account may be created by anyone (local development).
+fn bootstrap_token_matches(expected: Option<&str>, provided: Option<&str>) -> bool {
+    match expected {
+        None | Some("") => true,
+        Some(expected) => workspace_core::constant_time_eq(provided.unwrap_or_default(), expected),
+    }
+}
+
+/// A public deployment sets the `BOOTSTRAP_TOKEN` secret so only its operator can claim the
+/// first (superuser) account before anyone else does.
+fn check_bootstrap_token(req: &Request, env: &worker::Env) -> Result<(), ApiError> {
+    let expected = env
+        .secret("BOOTSTRAP_TOKEN")
+        .ok()
+        .map(|secret| secret.to_string());
+    let provided = req.headers().get(BOOTSTRAP_TOKEN_HEADER).ok().flatten();
+    if bootstrap_token_matches(expected.as_deref(), provided.as_deref()) {
+        Ok(())
+    } else {
+        Err(ApiError::forbidden("a valid bootstrap token is required"))
+    }
+}
+
 async fn bootstrap_impl(req: &mut Request, ctx: &RouteContext<()>) -> Result<Response, ApiError> {
     limits::enforce(ctx, &BOOTSTRAP_PER_IP, &limits::client_address(req)).await?;
     let db = ctx
@@ -322,6 +349,8 @@ async fn bootstrap_impl(req: &mut Request, ctx: &RouteContext<()>) -> Result<Res
             "registration is closed; ask an administrator to create an account",
         ));
     }
+
+    check_bootstrap_token(req, &ctx.env)?;
 
     let body: BootstrapBody = req
         .json()
@@ -909,6 +938,16 @@ async fn revoke_api_key_impl(req: &Request, ctx: &RouteContext<()>) -> Result<Re
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bootstrap_token_is_required_only_when_configured() {
+        assert!(bootstrap_token_matches(None, None));
+        assert!(bootstrap_token_matches(Some(""), None));
+        assert!(bootstrap_token_matches(Some("s3cret"), Some("s3cret")));
+        assert!(!bootstrap_token_matches(Some("s3cret"), None));
+        assert!(!bootstrap_token_matches(Some("s3cret"), Some("S3cret")));
+        assert!(!bootstrap_token_matches(Some("s3cret"), Some("")));
+    }
 
     #[test]
     fn method_write_classification_blocks_mutating_methods() {

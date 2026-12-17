@@ -110,6 +110,14 @@ test-mcp-e2e: build-mcp
 test-web-real-e2e: build-mcp
     node scripts/web-real-e2e.mjs target/release/workspace-mcp
 
+# REMOTE: builds the web app for the same origin, applies D1 migrations and deploys the Worker +
+# static assets to Cloudflare (deploy/cloudflare/wrangler.production.jsonc). Run only with the
+# owner's explicit approval. Needs CLOUDFLARE_API_TOKEN (Workers, D1, R2, zone access).
+deploy-cloudflare:
+    VITE_API_BASE_URL= pnpm --filter @workspace-app/web build
+    pnpm exec wrangler d1 migrations apply DB --remote --config deploy/cloudflare/wrangler.production.jsonc
+    pnpm exec wrangler deploy --config deploy/cloudflare/wrangler.production.jsonc
+
 # Production build of the web app (apps/web/dist)
 build-web:
     pnpm --filter @workspace-app/web build

@@ -62,6 +62,22 @@ credentials, 403 for another account's workspace, and the MCP tool end to end. L
 ASCII case-insensitive only (SQLite `LIKE`), and it is not an FTS index, so it scans the
 workspace's notes; revisit with FTS5 if D1 query cost becomes a problem.
 
+## First Cloudflare deployment (2026-12-17)
+
+- Deployed to `https://notes.alejandr0.dev` (Worker `workspace-notes`, D1 `workspace-notes`, private
+  R2 bucket `workspace-notes-files`, custom domain on the owner's zone). One origin: the Worker
+  answers `/api/*`, static assets serve the SPA (`run_worker_first: ["/api/*"]`, SPA fallback).
+  See [docs/deployment/cloudflare.md](docs/deployment/cloudflare.md); `just deploy-cloudflare`.
+- First-account creation on a public URL is protected by the optional `BOOTSTRAP_TOKEN` secret
+  (`X-Bootstrap-Token`, constant-time compare); `scripts/bootstrap-remote.mjs` creates the
+  superuser. Static security headers (CSP without inline scripts, no framing, no referrer) come
+  from `apps/web/public/_headers`; checked locally against the production config with note, file
+  image/PDF preview and every main page (no CSP violations or console errors).
+- `pnpm install --frozen-lockfile` failed on GitHub (pnpm 12 fails on ignored build scripts):
+  `allowBuilds` for `esbuild` and `workerd` is now in `pnpm-workspace.yaml`.
+- Not verified on the live site: logged-in flows (no account is created by this repo), real R2
+  uploads and the 1 GB quota; they were exercised only against local Wrangler emulation.
+
 ## Search, My tasks, deep links, sessions, tags and backlinks (2026-12-17)
 
 - **Boards page removed.** Boards live inside each project; `/boards` now redirects to `/projects`.
