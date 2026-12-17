@@ -1,0 +1,17 @@
+[package]
+name = "workspace-storage-sqlite"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rusqlite = { version = "0.44.0", default-features = false, features = ["bundled"] }
+thiserror = "2.0.21"
+workspace-core = { path = "../core" }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints]
+workspace = true

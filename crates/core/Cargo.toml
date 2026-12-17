@@ -1,0 +1,18 @@
+[package]
+name = "workspace-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+flate2 = { version = "1.1.11", default-features = false, features = ["rust_backend"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+time = { version = "0.3.55", default-features = false, features = ["std", "serde", "formatting", "parsing"] }
+uuid = { version = "1.29.3", default-features = false, features = ["serde", "std"] }
+zip = { version = "9.1.3", default-features = false, features = ["deflate-flate2", "time"] }
+
+[lints]
+workspace = true

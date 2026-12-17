@@ -1,0 +1,33 @@
+# Rust
+/target/
+/crates/worker/build/
+**/src-tauri/gen/schemas/
+/packages/platform/wasm/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Playwright
+/apps/web/test-results/
+/apps/web/playwright-report/
+/apps/web/blob-report/
+
+# Environment and secrets: never commit real values
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tooling
+.wrangler/
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+graphify-out/

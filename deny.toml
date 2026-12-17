@@ -1,0 +1,50 @@
+# cargo-deny policy: advisories, licenses, bans and sources.
+# Run with `just deny` (requires cargo-deny). Reviewed for Phase 0; revisit
+# whenever a dependency introduces a new license.
+
+[graph]
+all-features = false
+
+[advisories]
+# Uses the RustSec advisory database (fetched over the network).
+yanked = "deny"
+
+[licenses]
+# Permissive licenses compatible with the proposed Apache-2.0 project license.
+# MPL-2.0 (file-level copyleft) arrives via Tauri's HTML/CSS parsing crates;
+# it is compatible when those files are used unmodified.
+# ISC (permissive, MIT-like) and CDLA-Permissive-2.0 (permissive data license
+# for the Mozilla CA root certificates in webpki-root-certs) arrive via the
+# rustls TLS stack used by the MCP server (`crates/mcp`, reviewed 2026-12-17).
+allow = [
+  "0BSD",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-3-Clause",
+  "ISC",
+  "CC0-1.0",
+  "CDLA-Permissive-2.0",
+  "MIT",
+  "MIT-0",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "Unlicense",
+  "Zlib",
+]
+confidence-threshold = 0.9
+
+[licenses.private]
+# Workspace crates are `publish = false` and carry no license until the owner
+# confirms one (Apache-2.0 proposed).
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Internal path dependencies (publish = false) have no version requirement.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

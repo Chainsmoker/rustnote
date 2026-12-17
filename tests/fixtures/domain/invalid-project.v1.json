@@ -1,0 +1,112 @@
+[
+  {
+    "case": "blank name",
+    "value": {
+      "id": "0193b6a2-58f1-7c3e-9a51-2f0d6c1b7e40",
+      "workspace_id": "0193b6a2-0000-7000-8000-000000000001",
+      "key": "EXP",
+      "name": "  ",
+      "summary": "",
+      "description_md": "",
+      "status": "active",
+      "priority": "medium",
+      "target_date": null,
+      "favorite": false,
+      "tags": [],
+      "next_task_seq": 1,
+      "archived_at": null,
+      "deleted_at": null,
+      "created_at": "2026-01-24T09:30:00Z",
+      "updated_at": "2026-01-24T09:30:00Z",
+      "revision": 1
+    }
+  },
+  {
+    "case": "zero revision",
+    "value": {
+      "id": "0193b6a2-58f1-7c3e-9a51-2f0d6c1b7e40",
+      "workspace_id": "0193b6a2-0000-7000-8000-000000000001",
+      "key": "EXP",
+      "name": "Valid",
+      "summary": "",
+      "description_md": "",
+      "status": "active",
+      "priority": "medium",
+      "target_date": null,
+      "favorite": false,
+      "tags": [],
+      "next_task_seq": 1,
+      "archived_at": null,
+      "deleted_at": null,
+      "created_at": "2026-01-24T09:30:00Z",
+      "updated_at": "2026-01-24T09:30:00Z",
+      "revision": 0
+    }
+  },
+  {
+    "case": "nil workspace id",
+    "value": {
+      "id": "0193b6a2-58f1-7c3e-9a51-2f0d6c1b7e40",
+      "workspace_id": "00000000-0000-0000-0000-000000000000",
+      "key": "EXP",
+      "name": "Valid",
+      "summary": "",
+      "description_md": "",
+      "status": "active",
+      "priority": "medium",
+      "target_date": null,
+      "favorite": false,
+      "tags": [],
+      "next_task_seq": 1,
+      "archived_at": null,
+      "deleted_at": null,
+      "created_at": "2026-01-24T09:30:00Z",
+      "updated_at": "2026-01-24T09:30:00Z",
+      "revision": 1
+    }
+  },
+  {
+    "case": "date-only timestamp",
+    "value": {
+      "id": "0193b6a2-58f1-7c3e-9a51-2f0d6c1b7e40",
+      "workspace_id": "0193b6a2-0000-7000-8000-000000000001",
+      "key": "EXP",
+      "name": "Valid",
+      "summary": "",
+      "description_md": "",
+      "status": "active",
+      "priority": "medium",
+      "target_date": null,
+      "favorite": false,
+      "tags": [],
+      "next_task_seq": 1,
+      "archived_at": null,
+      "deleted_at": null,
+      "created_at": "2026-01-24",
+      "updated_at": "2026-01-24T09:30:00Z",
+      "revision": 1
+    }
+  },
+  {
+    "case": "invalid target_date timestamp",
+    "value": {
+      "id": "0193b6a2-58f1-7c3e-9a51-2f0d6c1b7e40",
+      "workspace_id": "0193b6a2-0000-7000-8000-000000000001",
+      "key": "EXP",
+      "name": "Valid",
+      "summary": "",
+      "description_md": "",
+      "status": "active",
+      "priority": "medium",
+      "target_date": "2026-01-24T00:00:00Z",
+      "favorite": false,
+      "tags": [],
+      "next_task_seq": 1,
+      "archived_at": null,
+      "deleted_at": null,
+      "created_at": "2026-01-24T09:30:00Z",
+      "updated_at": "2026-01-24T09:30:00Z",
+      "revision": 1
+    }
+  }
+]

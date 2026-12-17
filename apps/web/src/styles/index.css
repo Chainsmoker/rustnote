@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@workspace-app/ui/tokens.css";
+@import "@workspace-app/ui/tailwind.css";
+
+/* Shared UI primitives live outside this app; let Tailwind scan them. */
+@source "../../../../packages/ui/src";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  dialog::backdrop {
+    background-color: var(--ws-overlay);
+  }
+}

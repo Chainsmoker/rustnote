@@ -1,0 +1,362 @@
+.settings-page {
+  container: settings / inline-size;
+}
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--ws-border);
+}
+
+.settings-navigation {
+  display: grid;
+  gap: 3px;
+}
+
+.settings-navigation a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding-inline: 10px;
+  border-radius: 7px;
+}
+
+.settings-navigation a:hover {
+  background: var(--ws-hover);
+}
+
+.settings-navigation svg {
+  flex: none;
+  color: var(--ws-muted);
+}
+
+.settings-navigation [aria-current] svg {
+  color: var(--ws-accent);
+}
+
+.settings-nav-chevron {
+  margin-inline-start: auto;
+}
+
+.settings-content {
+  min-width: 0;
+}
+
+.settings-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.settings-content > h2 {
+  margin-block: 3px 12px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.settings-card {
+  display: grid;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid var(--ws-border);
+  border-radius: 9px;
+  background: var(--ws-raised);
+}
+
+.settings-card h3 {
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.settings-card p,
+.settings-dialog p {
+  color: var(--ws-muted);
+  font-size: 13px;
+}
+
+.settings-card-header,
+.settings-profile,
+.settings-integrations li,
+.settings-shortcuts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-card-header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.settings-profile-icon {
+  display: grid;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--ws-accent-subtle);
+  color: var(--ws-accent);
+}
+
+.settings-profile-field,
+.settings-dialog-fields label {
+  display: grid;
+  gap: 5px;
+  font-weight: 550;
+}
+
+.settings-profile-field {
+  max-width: 340px;
+}
+
+.settings-profile-field input,
+.settings-dialog input,
+.settings-dialog select {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid var(--ws-border-strong);
+  border-radius: 6px;
+  background: var(--ws-bg);
+  color: var(--ws-text);
+}
+
+.settings-storage > div,
+.settings-shortcuts li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-block: 9px;
+  border-block-start: 1px solid var(--ws-border);
+}
+
+.settings-storage dd {
+  color: var(--ws-muted);
+}
+
+.settings-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 25px 12px;
+  border: 1px dashed var(--ws-border);
+  border-radius: 8px;
+  color: var(--ws-muted);
+}
+
+.settings-integrations li {
+  flex-wrap: wrap;
+  padding-block: 8px;
+  border-block-start: 1px solid var(--ws-border);
+}
+
+.settings-integrations li > div {
+  flex: 1 1 120px;
+  overflow-wrap: anywhere;
+}
+
+.settings-token-banner {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--ws-border-strong);
+  border-radius: 8px;
+  background: var(--ws-accent-subtle);
+}
+
+.settings-token-banner p {
+  color: var(--ws-text);
+  font-weight: 550;
+}
+
+.settings-token-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-token-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 1px solid var(--ws-border-strong);
+  border-radius: 6px;
+  background: var(--ws-bg);
+  color: var(--ws-text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.settings-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(420px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--ws-border);
+  border-radius: 10px;
+  background: var(--ws-raised);
+  color: var(--ws-text);
+  box-shadow: var(--ws-shadow-float);
+}
+
+.settings-dialog header,
+.settings-dialog-fields,
+.settings-dialog footer {
+  padding: 14px 17px;
+}
+
+.settings-dialog h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.settings-dialog-fields {
+  display: grid;
+  gap: 10px;
+  padding-block-start: 0;
+}
+
+.settings-dialog-fields p[role="alert"] {
+  color: var(--ws-danger);
+}
+
+.settings-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-block-start: 1px solid var(--ws-border);
+}
+
+@container settings (max-width: 630px) {
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .settings-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    border-block-end: 1px solid var(--ws-border);
+    padding-block-end: 10px;
+  }
+
+  .settings-nav-chevron {
+    display: none;
+  }
+}
+
+.settings-card code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ws-surface);
+  color: var(--ws-text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.settings-steps {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 20px;
+  color: var(--ws-muted);
+  font-size: 13px;
+  list-style: decimal;
+}
+
+.settings-steps a {
+  color: var(--ws-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.settings-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: 13px;
+}
+
+.settings-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ws-primary);
+}
+
+.settings-code {
+  display: grid;
+  gap: 8px;
+}
+
+.settings-code label {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.settings-code textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ws-border-strong);
+  border-radius: 6px;
+  background: var(--ws-bg);
+  color: var(--ws-text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  resize: vertical;
+  white-space: pre;
+}
+
+.settings-password-form {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-session-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-session-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--ws-border);
+  border-radius: 8px;
+}
+
+.settings-session-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-session-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 500;
+  color: var(--ws-text);
+}
+
+.settings-session-meta {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ws-muted);
+}

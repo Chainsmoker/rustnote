@@ -1,0 +1,66 @@
+[
+  {
+    "case": "blank title",
+    "value": {
+      "id": "0193b6a2-0000-7000-8000-000000000101",
+      "workspace_id": "0193b6a2-0000-7000-8000-000000000001",
+      "folder_id": null,
+      "project_id": null,
+      "title": "   ",
+      "body_md": "",
+      "favorite": false,
+      "deleted_at": null,
+      "created_at": "2026-01-24T09:30:00.000Z",
+      "updated_at": "2026-01-24T09:30:00.000Z",
+      "revision": 1
+    }
+  },
+  {
+    "case": "nul byte in body",
+    "value": {
+      "id": "0193b6a2-0000-7000-8000-000000000101",
+      "workspace_id": "0193b6a2-0000-7000-8000-000000000001",
+      "folder_id": null,
+      "project_id": null,
+      "title": "Valid",
+      "body_md": "before\u0000after",
+      "favorite": false,
+      "deleted_at": null,
+      "created_at": "2026-01-24T09:30:00.000Z",
+      "updated_at": "2026-01-24T09:30:00.000Z",
+      "revision": 1
+    }
+  },
+  {
+    "case": "nil note id",
+    "value": {
+      "id": "00000000-0000-0000-0000-000000000000",
+      "workspace_id": "0193b6a2-0000-7000-8000-000000000001",
+      "folder_id": null,
+      "project_id": null,
+      "title": "Valid",
+      "body_md": "",
+      "favorite": false,
+      "deleted_at": null,
+      "created_at": "2026-01-24T09:30:00.000Z",
+      "updated_at": "2026-01-24T09:30:00.000Z",
+      "revision": 1
+    }
+  },
+  {
+    "case": "zero revision",
+    "value": {
+      "id": "0193b6a2-0000-7000-8000-000000000101",
+      "workspace_id": "0193b6a2-0000-7000-8000-000000000001",
+      "folder_id": null,
+      "project_id": null,
+      "title": "Valid",
+      "body_md": "",
+      "favorite": false,
+      "deleted_at": null,
+      "created_at": "2026-01-24T09:30:00.000Z",
+      "updated_at": "2026-01-24T09:30:00.000Z",
+      "revision": 0
+    }
+  }
+]

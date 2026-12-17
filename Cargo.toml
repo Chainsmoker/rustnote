@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/storage-d1",
+    "crates/storage-sqlite",
+    "crates/wasm",
+    "crates/worker",
+    "crates/mcp",
+    "apps/native/src-tauri",
+]
+default-members = ["crates/core"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+panic = "abort"
+
+# Browser WASM builds keep custom sections (e.g. `target_features`) that
+# wasm-bindgen needs; stripping is left to wasm-opt in a later phase.
+[profile.wasm-release]
+inherits = "release"
+strip = false

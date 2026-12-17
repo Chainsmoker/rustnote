@@ -1,0 +1,14 @@
+target/
+node_modules/
+dist/
+pnpm-lock.yaml
+apps/native/src-tauri/gen/
+apps/native/src-tauri/icons/
+packages/platform/wasm/
+coverage/
+playwright-report/
+test-results/
+.wrangler/
+crates/worker/build/
+AGENTS.md
+CLAUDE.md

@@ -1,0 +1,23 @@
+{
+  "notes": [
+    {
+      "id": "0193b6a2-0000-7000-8000-000000000101",
+      "title": "Architecture notes",
+      "snippet": "Local-first storage",
+      "folder_id": "0193b6a2-0000-7000-8000-000000000010",
+      "project_id": null,
+      "archived": false,
+      "updated_at": "2026-01-24T10:15:30.250Z"
+    },
+    {
+      "id": "0193b6a2-0000-7000-8000-000000000102",
+      "title": "Old plan",
+      "snippet": null,
+      "folder_id": null,
+      "project_id": "0193b6a2-58f1-7c3e-9a51-2f0d6c1b7e40",
+      "archived": true,
+      "updated_at": "2026-01-20T08:00:00.000Z"
+    }
+  ],
+  "has_more": true
+}

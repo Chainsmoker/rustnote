@@ -1,0 +1,84 @@
+/*
+ * Workspace design tokens.
+ *
+ * Semantic CSS custom properties only; feature code must use these (via the
+ * Tailwind theme in tailwind.css) and never hard-code theme hex values.
+ * The active theme is selected by `data-theme` on <html>, set before first
+ * paint by apps/web/public/theme-init.js. Without it, light is the fallback
+ * and the dark palette follows the OS preference.
+ *
+ * Contrast is verified by src/tokens.test.ts (WCAG 2.2 AA).
+ */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ws-bg: #f9f9fd;
+  --ws-sidebar: #f6f7f9;
+  --ws-surface: #f3f4f6;
+  --ws-raised: #ffffff;
+  --ws-border: #e2e4e9;
+  --ws-border-strong: #868c99;
+  --ws-fg: #191b25;
+  --ws-muted: #5e6573;
+  --ws-accent: #6d45c8;
+  --ws-accent-subtle: #eee9fb;
+  --ws-primary: #6d45c8;
+  --ws-primary-hover: #5d37b4;
+  --ws-on-primary: #ffffff;
+  --ws-success: #15803d;
+  --ws-warning: #a15c07;
+  --ws-danger: #b91c1c;
+  --ws-hover: rgb(16 24 40 / 0.05);
+  --ws-overlay: rgb(16 24 40 / 0.4);
+  --ws-shadow-float: 0 8px 24px rgb(16 24 40 / 0.12), 0 2px 6px rgb(16 24 40 / 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ws-bg: #1f212b;
+  --ws-sidebar: #191a20;
+  --ws-surface: #202128;
+  --ws-raised: #282a33;
+  --ws-border: #353741;
+  --ws-border-strong: #7a7e8c;
+  --ws-fg: #f1f2f5;
+  --ws-muted: #a5a8b5;
+  --ws-accent: #a78bfa;
+  --ws-accent-subtle: #2b2640;
+  --ws-primary: #7650d5;
+  --ws-primary-hover: #6944c8;
+  --ws-on-primary: #ffffff;
+  --ws-success: #4ade80;
+  --ws-warning: #fbbf24;
+  --ws-danger: #f87171;
+  --ws-hover: rgb(255 255 255 / 0.05);
+  --ws-overlay: rgb(0 0 0 / 0.55);
+  --ws-shadow-float: 0 10px 30px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+/* No-JS / pre-init fallback: follow the OS when no explicit theme is set. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --ws-bg: #1f212b;
+    --ws-sidebar: #191a20;
+    --ws-surface: #202128;
+    --ws-raised: #282a33;
+    --ws-border: #353741;
+    --ws-border-strong: #7a7e8c;
+    --ws-fg: #f1f2f5;
+    --ws-muted: #a5a8b5;
+    --ws-accent: #a78bfa;
+    --ws-accent-subtle: #2b2640;
+    --ws-primary: #7650d5;
+    --ws-primary-hover: #6944c8;
+    --ws-on-primary: #ffffff;
+    --ws-success: #4ade80;
+    --ws-warning: #fbbf24;
+    --ws-danger: #f87171;
+    --ws-hover: rgb(255 255 255 / 0.05);
+    --ws-overlay: rgb(0 0 0 / 0.55);
+    --ws-shadow-float: 0 10px 30px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.3);
+  }
+}
